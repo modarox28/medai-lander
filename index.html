@@ -201,6 +201,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .step-img{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--navy-2);font-size:.92rem;color:var(--ink)}
+a.chip{text-decoration:none;border-color:rgba(0,200,240,.45)}
+a.chip:hover{border-color:var(--cyan)}
 .ia-note{margin-top:20px;padding:16px 18px;border-radius:var(--r-sm);background:rgba(0,200,240,.06);border:1px solid rgba(0,200,240,.25);color:#cfe9f2;font-size:.96rem}
 .story-stage{position:sticky;top:calc(50vh - 330px);height:660px;display:flex;align-items:center;justify-content:center;gap:22px;align-self:start}
 .story-stage .phone{position:relative;width:300px}
@@ -289,6 +291,39 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 
 
 /* ── SOBRE MÍ ── */
+/* Base de datos */
+.db-map{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(16px,3vw,32px)}
+.db-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+.db-scroll svg{display:block;width:100%;height:auto}
+.db-scroll svg.mob{display:none;max-width:420px;margin:0 auto}
+.db-map .st{text-anchor:start}
+.db-map .box.dash{stroke-dasharray:5 5}
+@media(max-width:640px){.db-scroll svg.desk{display:none}.db-scroll svg.mob{display:block}}
+.db-map text{font-family:"Familjen Grotesk",sans-serif;text-anchor:middle}
+.db-map .nm{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:19px;fill:var(--ink)}
+.db-map .nm.s{font-size:15px}
+.db-map .sub{font-size:13.5px;fill:var(--mute)}
+.db-map .sub.s{font-size:12px}
+.db-map .lbl{font-family:"JetBrains Mono",monospace;font-size:12px;fill:var(--cyan)}
+.db-map .box{fill:var(--navy-3);stroke:var(--line);stroke-width:1.2}
+.db-map .box.key{stroke:var(--cyan);stroke-width:1.6}
+.db-map .box.sm{fill:var(--navy)}
+.db-map .ln{fill:none;stroke:var(--mute);stroke-width:1.6}
+.db-map .ln.thin{stroke-width:1.2;stroke-dasharray:4 5}
+.db-map .ah{fill:var(--mute)}
+.db-map .d-r{fill:var(--red)}.db-map .d-a{fill:var(--amber)}.db-map .d-v{fill:var(--green)}
+.db-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.db-card{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r-md);padding:24px;display:flex;flex-direction:column;gap:10px}
+.db-card h3{font-family:"JetBrains Mono",monospace;font-size:1.05rem;color:var(--cyan)}
+.db-card p{color:var(--soft);flex:1}
+.db-who{font-size:.85rem;color:var(--mute);padding-top:12px;border-top:1px solid var(--line)}
+.db-minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.db-mini{border:1px solid var(--line);border-radius:var(--r-sm);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.db-mini b{font-family:"JetBrains Mono",monospace;font-size:.92rem}
+.db-mini span{color:var(--mute);font-size:.92rem}
+.db-foot{margin-top:24px;color:var(--mute);max-width:70ch}
+@media(max-width:900px){.db-cards{grid-template-columns:minmax(0,1fr)}.db-minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.db-minis{grid-template-columns:minmax(0,1fr)}}
 .case-list{border-top:1px solid var(--line)}
 .case-row{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--line)}
 .case-n{font-family:"JetBrains Mono",monospace;color:var(--cyan);font-size:.95rem;padding-top:4px}
@@ -580,7 +615,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
     <div class="nums">
       <div class="num"><b data-n="15">15<small>min</small></b><p>tiempo máximo para atender a un paciente rojo, con aviso si se supera</p></div>
       <div class="num"><b data-n="7">7</b><p>scores clínicos con los criterios de su publicación original</p></div>
-      <div class="num"><b data-n="80">80</b><p>pruebas automáticas en cada cambio, 11 de ellas usando la app en un navegador real</p></div>
+      <div class="num"><b data-n="104">104</b><p>pruebas automáticas en cada cambio, 12 de ellas usando la app en un navegador real</p></div>
       <div class="num"><b data-n="6">6</b><p>idiomas, con terminología adaptada a cada país</p></div>
     </div>
   </div>
@@ -609,10 +644,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
       <h2 id="h-tec">Cómo está hecho</h2>
       <p style="margin-top:16px;color:#b9c6dc;font-size:1.1rem">Una app web progresiva sin frameworks ni paso de compilación, pensada para funcionar en el plan gratuito de cada servicio.</p>
       <div class="chips">
-        <span class="chip">HTML, CSS y JavaScript</span><span class="chip">Firebase Auth</span><span class="chip">Cloud Firestore</span><span class="chip">Cloudflare Workers + KV</span><span class="chip">DeepSeek</span><span class="chip">jsPDF</span><span class="chip">Chart.js</span><span class="chip">GitHub Actions</span><span class="chip">Playwright</span>
+        <span class="chip">HTML, CSS y JavaScript</span><span class="chip">Firebase Auth</span><a class="chip" href="#datos">Cloud Firestore</a><span class="chip">Cloudflare Workers + KV</span><span class="chip">DeepSeek</span><span class="chip">jsPDF</span><span class="chip">Chart.js</span><span class="chip">GitHub Actions</span><span class="chip">Playwright</span>
       </div>
       <div class="stats">
-        <div class="stat"><b>80</b><span>pruebas automáticas en cada cambio</span></div>
+        <div class="stat"><b>104</b><span>pruebas automáticas en cada cambio</span></div>
         <div class="stat"><b>7</b><span>scores validados contra su fuente</span></div>
         <div class="stat"><b>4</b><span>roles con reglas en el servidor</span></div>
       </div>
@@ -645,6 +680,83 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 </section>
 
 <!-- PRÓXIMAMENTE -->
+<section class="db" id="datos" aria-labelledby="h-db">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-db">Así se guardan los datos.</h2><p>Siete colecciones en Cloud Firestore. Cada una tiene reglas propias en el servidor: qué campos acepta, de qué tamaño y quién puede leerla o escribirla.</p></div>
+    <figure class="db-map">
+      <div class="db-scroll">
+      <svg class="desk" viewBox="0 0 780 420" role="img" aria-labelledby="db-t db-d">
+        <title id="db-t">Colecciones de la base de datos de MedIA Suite</title>
+        <desc id="db-d">Los usuarios crean historias clínicas y registran triages; cada historia tiene muchos triages. Del usuario dependen también la presencia, los avisos prehospitalarios, la auditoría y los errores.</desc>
+        <defs><marker id="dbah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+        <path d="M235 190 C 370 190 370 72 498 72" class="ln" marker-end="url(#dbah)"/>
+        <path d="M235 232 H498" class="ln" marker-end="url(#dbah)"/>
+        <path d="M615 120 V182" class="ln" marker-end="url(#dbah)"/>
+        <path d="M130 270 V310 M130 310 H685 M315 310 V336 M500 310 V336 M685 310 V336 M130 310 V336" class="ln thin"/>
+        <text x="318" y="160" class="lbl">crea</text>
+        <text x="372" y="222" class="lbl">registra</text>
+        <text x="628" y="157" class="lbl st">1 : N · hcId</text>
+        <text x="408" y="301" class="lbl">registros de cada usuario</text>
+        <rect x="25" y="160" width="210" height="110" rx="18" class="box key"/>
+        <text x="130" y="206" class="nm">users</text>
+        <text x="130" y="232" class="sub">personal y pacientes</text>
+        <rect x="500" y="24" width="250" height="96" rx="18" class="box"/>
+        <text x="625" y="66" class="nm">historias</text>
+        <text x="625" y="91" class="sub">historia clínica por cédula</text>
+        <rect x="500" y="184" width="250" height="96" rx="18" class="box"/>
+        <text x="610" y="226" class="nm">triages</text>
+        <circle cx="684" cy="220" r="5" class="d-r"/><circle cx="700" cy="220" r="5" class="d-a"/><circle cx="716" cy="220" r="5" class="d-v"/>
+        <text x="625" y="256" class="sub">clasificación por colores</text>
+        <rect x="55" y="338" width="150" height="62" rx="14" class="box sm"/>
+        <text x="130" y="364" class="nm s">presence</text><text x="130" y="386" class="sub s">quién está en línea</text>
+        <rect x="240" y="338" width="150" height="62" rx="14" class="box sm"/>
+        <text x="315" y="364" class="nm s">prehospital</text><text x="315" y="386" class="sub s">pacientes en camino</text>
+        <rect x="425" y="338" width="150" height="62" rx="14" class="box sm"/>
+        <text x="500" y="364" class="nm s">auditLogs</text><text x="500" y="386" class="sub s">auditoría inmutable</text>
+        <rect x="610" y="338" width="150" height="62" rx="14" class="box sm"/>
+        <text x="685" y="364" class="nm s">errorLogs</text><text x="685" y="386" class="sub s">fallas de la app</text>
+      </svg>
+      <svg class="mob" viewBox="0 0 360 380" role="img" aria-labelledby="db-tm db-dm">
+        <title id="db-tm">Colecciones de la base de datos de MedIA Suite</title>
+        <desc id="db-dm">Los usuarios crean historias clínicas y registran triages; cada historia tiene muchos triages. Del usuario dependen también la presencia, los avisos prehospitalarios, la auditoría y los errores.</desc>
+        <defs><marker id="dbahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+        <path d="M140 96 C140 130 87 130 87 166" class="ln" marker-end="url(#dbahm)"/>
+        <path d="M220 96 C220 130 273 130 273 166" class="ln" marker-end="url(#dbahm)"/>
+        <path d="M162 222 H196" class="ln" marker-end="url(#dbahm)"/>
+        <text x="80" y="132" class="lbl">crea</text>
+        <text x="285" y="132" class="lbl">registra</text>
+        <text x="179" y="210" class="lbl">1:N</text>
+        <rect x="80" y="12" width="200" height="84" rx="18" class="box key"/>
+        <text x="180" y="50" class="nm">users</text>
+        <text x="180" y="74" class="sub">personal y pacientes</text>
+        <rect x="12" y="170" width="150" height="104" rx="18" class="box"/>
+        <text x="87" y="214" class="nm s">historias</text>
+        <text x="87" y="240" class="sub s">historia por cédula</text>
+        <rect x="198" y="170" width="150" height="104" rx="18" class="box"/>
+        <text x="273" y="214" class="nm s">triages</text>
+        <circle cx="257" cy="238" r="5" class="d-r"/><circle cx="273" cy="238" r="5" class="d-a"/><circle cx="289" cy="238" r="5" class="d-v"/>
+        <text x="273" y="262" class="sub s">prioridad</text>
+        <rect x="12" y="300" width="336" height="66" rx="14" class="box sm dash"/>
+        <text x="180" y="328" class="nm s">+ 4 colecciones de registro</text>
+        <text x="180" y="350" class="sub s">presence · prehospital · auditLogs · errorLogs</text>
+      </svg>
+      </div>
+    </figure>
+    <div class="db-cards">
+        <article class="db-card"><h3>users</h3><p>Una cuenta por persona. El rol decide qué ve: paciente, médico, admin de hospital o admin.</p><span class="db-who">Lee: el propio usuario y los admins</span></article>
+        <article class="db-card"><h3>historias</h3><p>Antecedentes, alergias y medicación. El paciente solo ve la suya, la que coincide con su cédula.</p><span class="db-who">Lee: personal de salud y el paciente</span></article>
+        <article class="db-card"><h3>triages</h3><p>Signos vitales, prioridad, sugerencia de la IA y un registro de cambios que solo puede crecer.</p><span class="db-who">Lee: personal de salud</span></article>
+    </div>
+    <div class="db-minis">
+        <div class="db-mini"><b>presence</b><span>Quién del equipo está conectado.</span></div>
+        <div class="db-mini"><b>prehospital</b><span>Avisos de la ambulancia antes de llegar.</span></div>
+        <div class="db-mini"><b>auditLogs</b><span>Acciones importantes; nadie las edita ni las borra.</span></div>
+        <div class="db-mini"><b>errorLogs</b><span>Errores de la app, sin datos clínicos.</span></div>
+    </div>
+    <p class="db-foot">Cualquier colección que no esté en esta lista se rechaza por defecto. El personal nuevo no ve nada hasta que un administrador lo aprueba.</p>
+  </div>
+</section>
+
 <section aria-labelledby="h-next">
   <div class="wrap">
     <div class="sec-head">
@@ -671,7 +783,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
       <div class="case-row"><div class="case-n">02</div><div><span class="case-k">Reto</span><h3>Proteger datos de salud sin un backend propio</h3></div><div><span class="case-k">Decisión</span><p>Reglas de Firestore por rol que se cumplen en el servidor: paciente, médico, administrador de hospital y administrador.</p></div><div class="case-res"><span class="case-k">Resultado</span><p>Aunque alguien manipule el navegador, solo ve lo que su rol permite y nadie puede subirse de rol.</p></div></div>
       <div class="case-row"><div class="case-n">03</div><div><span class="case-k">Reto</span><h3>Restablecer el PIN de un paciente en el plan gratis</h3></div><div><span class="case-k">Decisión</span><p>Sin Cloud Functions, el mismo Worker firma un token con una cuenta de servicio y llama a la API de administración de Firebase.</p></div><div class="case-res"><span class="case-k">Resultado</span><p>El personal restablece el PIN en un toque y el paciente debe crear uno nuevo al entrar. Todo queda auditado.</p></div></div>
       <div class="case-row"><div class="case-n">04</div><div><span class="case-k">Reto</span><h3>Buscar “rodri” y encontrar “Rodríguez”</h3></div><div><span class="case-k">Decisión</span><p>Firestore no busca texto parcial, así que cada historia guarda claves normalizadas: sin tildes, por prefijos de nombre y documento.</p></div><div class="case-res"><span class="case-k">Resultado</span><p>Búsqueda instantánea por nombre o cédula, en cualquier orden y con o sin puntos.</p></div></div>
-      <div class="case-row"><div class="case-n">05</div><div><span class="case-k">Reto</span><h3>Que cualquiera pueda probarla y que no se rompa</h3></div><div><span class="case-k">Decisión</span><p>Un modo demo con una base de datos simulada en memoria, y pruebas automáticas que corren en GitHub en cada cambio.</p></div><div class="case-res"><span class="case-k">Resultado</span><p>Demo sin registro ni costo, 69 pruebas de los cálculos clínicos y la seguridad, y 11 que usan la app como una persona, incluida una revisión de accesibilidad.</p></div></div>
+      <div class="case-row"><div class="case-n">05</div><div><span class="case-k">Reto</span><h3>Que cualquiera pueda probarla y que no se rompa</h3></div><div><span class="case-k">Decisión</span><p>Un modo demo con una base de datos simulada en memoria, y pruebas automáticas que corren en GitHub en cada cambio.</p></div><div class="case-res"><span class="case-k">Resultado</span><p>Demo sin registro ni costo, 92 pruebas de los cálculos clínicos y la seguridad, y 12 que usan la app como una persona, incluida una revisión de accesibilidad.</p></div></div>
       <div class="case-row"><div class="case-n">06</div><div><span class="case-k">Reto</span><h3>Que no se pierda un triage si se cae internet</h3></div><div><span class="case-k">Decisión</span><p>Sin conexión, o si la IA no responde, la app calcula una clasificación provisional con reglas de signos vitales, NEWS2 y qSOFA, y guarda el triage en el dispositivo con un id propio.</p></div><div class="case-res"><span class="case-k">Resultado</span><p>El triage sigue en pie aunque falle la red y se envía solo al volver la conexión, sin duplicados.</p></div></div>
     </div>
     <p class="case-more">¿Quieres el detalle técnico? Está en el <a href="https://github.com/modarox28/triage-ia#lo-más-interesante-técnicamente">README del repositorio</a>.</p>
