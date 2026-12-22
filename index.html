@@ -29,7 +29,7 @@
 :root{
   --navy:#0b1120;--navy-2:#111a2e;--navy-3:#18233b;--line:#1e2d45;
   --ink:#e8eef8;--soft:#b9c6dc;--mute:#8b9ec0;
-  --cyan:#00c8f0;--red:#ff3a5c;--amber:#ffb830;--green:#00e07a;
+  --cyan:#00c8f0;--red:#ff3a5c;--amber:#ffb830;--orange:#ff8a3d;--blue:#4d9fff;--green:#00e07a;
   --r-xl:36px;--r-lg:28px;--r-md:18px;--r-sm:12px;
   --wrap:1180px;--gut:clamp(20px,5vw,48px);
 }
@@ -169,7 +169,7 @@ h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.25;font-weight:700}
 .vit-st{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;min-width:6.6em;text-align:center}
 .vit-st[data-s=normal]{color:var(--green);background:rgba(0,224,122,.12)}
 .vit-st[data-s=warning]{color:var(--amber);background:rgba(255,184,48,.14)}
-.vit-st[data-s=critical]{color:var(--red);background:rgba(255,58,92,.14)}
+.vit-st[data-s=critical]{color:#ff8296;background:rgba(255,58,92,.14)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin-top:6px;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cyan) var(--p,50%),#26344f var(--p,50%))}
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#26344f}
@@ -178,6 +178,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .sim-out{--c:var(--green);position:relative;border-radius:var(--r-lg);padding:clamp(28px,4vw,44px);background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),var(--navy);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:420px;transition:border-color .5s,background .5s;overflow:hidden}
 .sim-out[data-l=AMARILLO]{--c:var(--amber)}
+.sim-out[data-l=NARANJA]{--c:var(--orange)}
 .sim-out[data-l=ROJO]{--c:var(--red)}
 .sim-lbl{font-size:.95rem;color:var(--mute);font-weight:600}
 .sim-lvl{font-size:clamp(3.4rem,8vw,6rem);line-height:.95;letter-spacing:-.045em;font-weight:700;color:var(--c);transition:color .4s}
@@ -284,7 +285,7 @@ a.chip:hover{border-color:var(--cyan)}
 @media(max-width:900px){.build-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ── PRÓXIMAMENTE ── */
-.next-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.next-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .next{padding:26px;border:1px dashed #2b3d5c;border-radius:var(--r-lg)}
 .next p{margin-top:8px;color:var(--mute);font-size:.98rem}
 @media(max-width:900px){.next-list{grid-template-columns:minmax(0,1fr)}}
@@ -311,17 +312,18 @@ a.chip:hover{border-color:var(--cyan)}
 .db-map .ln{fill:none;stroke:var(--mute);stroke-width:1.6}
 .db-map .ln.thin{stroke-width:1.2;stroke-dasharray:4 5}
 .db-map .ah{fill:var(--mute)}
-.db-map .d-r{fill:var(--red)}.db-map .d-a{fill:var(--amber)}.db-map .d-v{fill:var(--green)}
-.db-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.db-map .d-r{fill:var(--red)}.db-map .d-a{fill:var(--amber)}.db-map .d-v{fill:var(--green)}.db-map .d-o{fill:var(--orange)}.db-map .d-b{fill:var(--blue)}
+.db-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
 .db-card{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r-md);padding:24px;display:flex;flex-direction:column;gap:10px}
 .db-card h3{font-family:"JetBrains Mono",monospace;font-size:1.05rem;color:var(--cyan)}
 .db-card p{color:var(--soft);flex:1}
 .db-who{font-size:.85rem;color:var(--mute);padding-top:12px;border-top:1px solid var(--line)}
-.db-minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.db-minis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:16px}
 .db-mini{border:1px solid var(--line);border-radius:var(--r-sm);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
 .db-mini b{font-family:"JetBrains Mono",monospace;font-size:.92rem}
 .db-mini span{color:var(--mute);font-size:.92rem}
 .db-foot{margin-top:24px;color:var(--mute);max-width:70ch}
+@media(max-width:1100px){.db-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.db-minis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.db-cards{grid-template-columns:minmax(0,1fr)}.db-minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.db-minis{grid-template-columns:minmax(0,1fr)}}
 .case-list{border-top:1px solid var(--line)}
@@ -388,7 +390,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
   .hl-dot.on.run i{animation:none;transform:none}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://modarox28.github.io/medai-lander/#pagina", "url": "https://modarox28.github.io/medai-lander/", "inLanguage": "es", "name": "MedIA Suite — Triage de urgencias con apoyo de IA", "about": {"@id": "https://media-suite-6f432.web.app/#app"}, "author": {"@id": "https://modarox28.github.io/medai-lander/#autor"}}, {"@type": "WebApplication", "@id": "https://media-suite-6f432.web.app/#app", "name": "MedIA Suite", "url": "https://media-suite-6f432.web.app/", "applicationCategory": "HealthApplication", "operatingSystem": "Web (navegador), instalable como PWA", "description": "Triage de urgencias con apoyo de IA: clasificación por prioridad, cola en tiempo real, historia clínica y scores clínicos. Proyecto académico; no es un dispositivo médico certificado.", "screenshot": "https://modarox28.github.io/medai-lander/assets/img/og.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "COP"}, "author": {"@id": "https://modarox28.github.io/medai-lander/#autor"}, "sameAs": ["https://github.com/modarox28/triage-ia"]}, {"@type": "Person", "@id": "https://modarox28.github.io/medai-lander/#autor", "name": "Moisés", "alternateName": "modarox28", "url": "https://github.com/modarox28", "sameAs": ["https://github.com/modarox28", "https://www.linkedin.com/in/mois%C3%A9s-rodr%C3%ADguez-424313220/"], "image": "https://modarox28.github.io/medai-lander/assets/img/moises-400.webp", "jobTitle": "Estudiante de Ingeniería de Sistemas", "address": {"@type": "PostalAddress", "addressCountry": "CO"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://modarox28.github.io/medai-lander/#pagina", "url": "https://modarox28.github.io/medai-lander/", "inLanguage": "es", "name": "MedIA Suite — Triage de urgencias con apoyo de IA", "about": {"@id": "https://media-suite-6f432.web.app/#app"}, "author": {"@id": "https://modarox28.github.io/medai-lander/#autor"}}, {"@type": "WebApplication", "@id": "https://media-suite-6f432.web.app/#app", "name": "MedIA Suite", "url": "https://media-suite-6f432.web.app/", "applicationCategory": "HealthApplication", "operatingSystem": "Web (navegador), instalable como PWA", "description": "Triage de urgencias con apoyo de IA: clasificación por prioridad, cola en tiempo real, historia clínica y scores clínicos. Proyecto académico; no es un dispositivo médico certificado.", "screenshot": "https://modarox28.github.io/medai-lander/assets/img/og.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "COP"}, "author": {"@id": "https://modarox28.github.io/medai-lander/#autor"}}, {"@type": "Person", "@id": "https://modarox28.github.io/medai-lander/#autor", "name": "Moisés", "alternateName": "modarox28", "url": "https://github.com/modarox28", "sameAs": ["https://github.com/modarox28", "https://www.linkedin.com/in/mois%C3%A9s-rodr%C3%ADguez-424313220/"], "image": "https://modarox28.github.io/medai-lander/assets/img/moises-400.webp?v=2", "jobTitle": "Estudiante de Ingeniería de Sistemas", "address": {"@type": "PostalAddress", "addressCountry": "CO"}}]}</script>
 <link rel="canonical" href="https://modarox28.github.io/medai-lander/">
 <link rel="alternate" hreflang="es" href="https://modarox28.github.io/medai-lander/">
 <link rel="alternate" hreflang="en" href="https://modarox28.github.io/medai-lander/en/">
@@ -428,16 +430,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
     <p class="hero-lead">Clasifica a cada paciente por prioridad, ordena la sala de espera y consulta su historia clínica. Con un asistente de IA que explica cada sugerencia.</p>
     <div class="hero-cta">
       <a class="btn btn-pri" href="https://media-suite-6f432.web.app/?demo=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Probar la demo</a>
-      <a class="btn btn-sec" href="https://github.com/modarox28/triage-ia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Ver el código</a>
+      <a class="btn btn-sec" href="#caso">Ver cómo está hecha</a>
     </div>
     <p class="hero-note">La demo no pide registro y usa pacientes ficticios.</p>
   </div>
   <div class="hero-device" id="heroDevice">
     <div class="laptop">
-      <div class="laptop-screen"><img src="assets/img/d-dash.webp" srcset="assets/img/d-dash-1000.webp 1000w, assets/img/d-dash.webp 1800w" sizes="(max-width: 900px) 92vw, 760px" width="1800" height="1125" alt="MedIA Suite en computador: pacientes críticos en espera, cifras del día, actividad reciente y gráfico por prioridad" fetchpriority="high"></div>
+      <div class="laptop-screen"><img src="assets/img/d-dash.webp?v=2" srcset="assets/img/d-dash-1000.webp?v=2 1000w, assets/img/d-dash.webp?v=2 1800w" sizes="(max-width: 900px) 92vw, 760px" width="1800" height="1125" alt="MedIA Suite en computador: pacientes críticos en espera, cifras del día, actividad reciente y gráfico por prioridad" fetchpriority="high"></div>
       <div class="laptop-base"></div>
     </div>
-    <div class="phone hero-phone"><img src="assets/img/m-dash.webp" srcset="assets/img/m-dash-600.webp 600w, assets/img/m-dash.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" alt="MedIA Suite en celular: pantalla de inicio"></div>
+    <div class="phone hero-phone"><img src="assets/img/m-dash.webp?v=2" srcset="assets/img/m-dash-600.webp?v=2 600w, assets/img/m-dash.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" alt="MedIA Suite en celular: pantalla de inicio"></div>
   </div>
   <div class="hero-fade" aria-hidden="true"></div>
 </section>
@@ -447,24 +449,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
   <div class="wrap"><div class="sec-head"><h2 id="h-hl">Lo más destacado.</h2></div></div>
   <div class="hl-track" id="hlTrack" role="region" aria-roledescription="carrusel" aria-label="Lo más destacado de MedIA Suite" tabindex="0">
     <article class="hl-card" style="--tone:var(--red)" aria-label="1 de 5">
-      <p class="hl-cap"><b>Prioridad por colores.</b> Rojo, amarillo o verde, con el tiempo máximo que cada paciente puede esperar.</p>
-      <div class="hl-img phone sm"><img src="assets/img/m-cola.webp" srcset="assets/img/m-cola-600.webp 600w, assets/img/m-cola.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Cola de espera ordenada por prioridad"></div>
+      <p class="hl-cap"><b>Cinco niveles de prioridad.</b> De rojo a azul, con umbrales propios para niños y embarazo y los tiempos de cada institución.</p>
+      <div class="hl-img phone sm"><img src="assets/img/m-cola.webp?v=2" srcset="assets/img/m-cola-600.webp?v=2 600w, assets/img/m-cola.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Cola de espera ordenada por prioridad"></div>
     </article>
     <article class="hl-card" style="--tone:var(--cyan)" aria-label="2 de 5">
       <p class="hl-cap"><b>Un asistente de IA que explica.</b> Sugiere la prioridad y las primeras acciones, y muestra por qué.</p>
-      <div class="hl-img phone sm"><img src="assets/img/m-detalle.webp" srcset="assets/img/m-detalle-600.webp 600w, assets/img/m-detalle.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Detalle de triage con la justificación de la IA"></div>
+      <div class="hl-img phone sm"><img src="assets/img/m-detalle.webp?v=2" srcset="assets/img/m-detalle-600.webp?v=2 600w, assets/img/m-detalle.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Detalle de triage con la justificación de la IA"></div>
     </article>
     <article class="hl-card" style="--tone:#a855f7" aria-label="3 de 5">
       <p class="hl-cap"><b>La historia de cada paciente.</b> Búscala por nombre o documento, aunque escribas sin tildes.</p>
-      <div class="hl-img phone sm"><img src="assets/img/m-hc.webp" srcset="assets/img/m-hc-600.webp 600w, assets/img/m-hc.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Lista de pacientes con buscador"></div>
+      <div class="hl-img phone sm"><img src="assets/img/m-hc.webp?v=2" srcset="assets/img/m-hc-600.webp?v=2 600w, assets/img/m-hc.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Lista de pacientes con buscador"></div>
     </article>
     <article class="hl-card" style="--tone:var(--green)" aria-label="4 de 5">
       <p class="hl-cap"><b>Siete scores clínicos.</b> HEART, qSOFA, NEWS2 y más, con sus criterios publicados.</p>
-      <div class="hl-img phone sm"><img src="assets/img/m-scores.webp" srcset="assets/img/m-scores-600.webp 600w, assets/img/m-scores.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Score HEART"></div>
+      <div class="hl-img phone sm"><img src="assets/img/m-scores.webp?v=2" srcset="assets/img/m-scores-600.webp?v=2 600w, assets/img/m-scores.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Score HEART"></div>
     </article>
     <article class="hl-card wide" style="--tone:var(--amber)" aria-label="5 de 5">
       <p class="hl-cap"><b>El turno en cifras.</b> Pacientes por prioridad, motivo y tipo, con reporte en PDF.</p>
-      <div class="hl-img"><img src="assets/img/d-dash.webp" srcset="assets/img/d-dash-1000.webp 1000w, assets/img/d-dash.webp 1800w" sizes="(max-width: 900px) 92vw, 760px" width="1800" height="1125" loading="lazy" alt="Panel de estadísticas en computador"></div>
+      <div class="hl-img"><img src="assets/img/d-dash.webp?v=2" srcset="assets/img/d-dash-1000.webp?v=2 1000w, assets/img/d-dash.webp?v=2 1800w" sizes="(max-width: 900px) 92vw, 760px" width="1800" height="1125" loading="lazy" alt="Panel de estadísticas en computador"></div>
     </article>
   </div>
   <div class="hl-ctrl">
@@ -484,15 +486,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
   <div class="wrap demo-vid-grid">
     <div>
       <h2 id="h-vid">Mírala funcionando.</h2>
-      <p class="demo-vid-lead">Un recorrido de 27 segundos por la demo: la cola de espera, el detalle de un triage con la explicación de la IA, la búsqueda de un paciente, el modo claro y el cambio de idioma.</p>
+      <p class="demo-vid-lead">Un recorrido de 28 segundos por la demo: decidir el destino de un paciente, asignarle una cama, reevaluar a quien empeora, buscar un paciente y cambiar a modo claro.</p>
       <div class="hero-cta" style="justify-content:flex-start">
         <a class="btn btn-pri" href="https://media-suite-6f432.web.app/?demo=1">Probar la demo</a>
       </div>
     </div>
     <div class="demo-vid-phone phone">
-      <video id="vidDemo" muted loop playsinline preload="none" poster="assets/video/recorrido-poster.webp" aria-label="Recorrido por la app MedIA Suite en un celular">
-        <source src="assets/video/recorrido.webm" type="video/webm">
-        <source src="assets/video/recorrido.mp4" type="video/mp4">
+      <video id="vidDemo" muted loop playsinline preload="none" poster="assets/video/recorrido-poster.webp?v=2" aria-label="Recorrido por la app MedIA Suite en un celular">
+        <source src="assets/video/recorrido.webm?v=2" type="video/webm">
+        <source src="assets/video/recorrido.mp4?v=2" type="video/mp4">
       </video>
       <button type="button" class="vid-btn" id="vidBtn" aria-label="Reproducir video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
     </div>
@@ -504,12 +506,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
   <div class="wrap">
     <div class="sec-head">
       <h2 id="h-sim">Mueve los signos vitales. Mira cómo cambia la prioridad.</h2>
-      <p>La app revisa cada signo vital contra sus límites y marca al paciente según el valor más preocupante. Pruébalo.</p>
+      <p>La app revisa cada signo vital contra sus límites y suma el puntaje NEWS2 para sugerir el nivel. Pruébalo.</p>
     </div>
     <div class="sim-grid">
       <div>
         <div class="sim-presets" role="group" aria-label="Casos de ejemplo">
           <button type="button" data-p="80,122,98,36.8,16" aria-pressed="true">Paciente estable</button>
+          <button type="button" data-p="104,128,97,37.4,18" aria-pressed="false">Taquicardia leve</button>
           <button type="button" data-p="104,132,93,38.9,24" aria-pressed="false">Fiebre con taquicardia</button>
           <button type="button" data-p="118,84,89,36.6,28" aria-pressed="false">Dolor torácico</button>
         </div>
@@ -532,7 +535,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
         <p class="sim-why" id="simWhy">Todos los signos vitales están en rango normal.</p>
       </div>
     </div>
-    <p class="sim-note">Ejemplo ilustrativo con los mismos límites que usa la app para marcar cada signo vital. La clasificación real también tiene en cuenta el motivo de consulta, el dolor, el tipo de paciente y, siempre, el criterio del profesional.</p>
+    <p class="sim-note">Ejemplo ilustrativo para un adulto, con los mismos límites que usa la app. Niños y embarazadas tienen los suyos. La clasificación real también tiene en cuenta el motivo de consulta, el dolor y los síntomas; el quinto nivel, azul, solo lo asignan la IA o el profesional. La decisión siempre es del profesional.</p>
   </div>
 </section>
 
@@ -545,33 +548,39 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
     <div class="story">
       <div class="story-steps">
         <article class="step" data-step="0">
-          <div class="phone sm step-img"><img src="assets/img/m-hc.webp" srcset="assets/img/m-hc-600.webp 600w, assets/img/m-hc.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Lista de pacientes con buscador, edad, documento, antecedentes y alergias destacadas"></div>
+          <div class="phone sm step-img"><img src="assets/img/m-hc.webp?v=2" srcset="assets/img/m-hc-600.webp?v=2 600w, assets/img/m-hc.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Lista de pacientes con buscador, edad, documento, antecedentes y alergias destacadas"></div>
           <h3>Historia clínica a mano</h3>
           <p>Antecedentes, alergias y medicación de cada paciente, con búsqueda por nombre o documento aunque escribas sin tildes o solo una parte.</p>
           <ul><li>Exporta la historia o el triage a PDF</li><li>El paciente consulta la suya con su documento y un PIN</li><li>Si olvida el PIN, el personal lo restablece en persona</li></ul>
         </article>
         <article class="step" data-step="1">
-          <div class="phone sm step-img"><img src="assets/img/m-scores.webp" srcset="assets/img/m-scores-600.webp 600w, assets/img/m-scores.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Score HEART con sus criterios para marcar y el puntaje"></div>
+          <div class="phone sm step-img"><img src="assets/img/m-camas.webp?v=2" srcset="assets/img/m-camas-600.webp?v=2 600w, assets/img/m-camas.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Tablero de camas de Hospitalización y UCI con un paciente en espera de cama"></div>
+          <h3>De la sala de espera a la cama</h3>
+          <p>Al terminar la atención se elige el destino: alta, hospitalización o UCI. La app sugiere uno y explica por qué; quien no tiene cama queda en espera.</p>
+          <ul><li>Asigna, traslada y da de alta en pocos toques</li><li>Dos personas no pueden ocupar la misma cama a la vez</li><li>Reevalúa a quien espera y muestra si mejora o empeora</li></ul>
+        </article>
+        <article class="step" data-step="2">
+          <div class="phone sm step-img"><img src="assets/img/m-scores.webp?v=2" srcset="assets/img/m-scores-600.webp?v=2 600w, assets/img/m-scores.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Score HEART con sus criterios para marcar y el puntaje"></div>
           <h3>Scores clínicos listos para usar</h3>
           <p>Las escalas que se usan a diario, con los criterios publicados de cada una y el puntaje calculado mientras marcas.</p>
           <div class="chips"><span class="chip">HEART</span><span class="chip">qSOFA</span><span class="chip">NEWS2</span><span class="chip">CURB-65</span><span class="chip">Wells</span><span class="chip">Glasgow</span><span class="chip">ROSIER</span><span class="chip">Índice de shock</span></div>
         </article>
-        <article class="step" data-step="2">
-          <div class="phone sm step-img"><img src="assets/img/m-detalle.webp" srcset="assets/img/m-detalle-600.webp 600w, assets/img/m-detalle.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Detalle de un triage rojo por dolor torácico con la justificación de la IA y cuatro acciones prioritarias"></div>
+        <article class="step" data-step="3">
+          <div class="phone sm step-img"><img src="assets/img/m-detalle.webp?v=2" srcset="assets/img/m-detalle-600.webp?v=2 600w, assets/img/m-detalle.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Detalle de un triage rojo por dolor torácico con la justificación de la IA y cuatro acciones prioritarias"></div>
           <h3>Un asistente de IA que explica</h3>
-          <p>Sugiere la prioridad y las acciones iniciales, revisa interacciones entre medicamentos y redacta el resumen del turno. Cada sugerencia muestra su razonamiento.</p>
+          <p>Sugiere la prioridad y las acciones iniciales y revisa interacciones entre medicamentos. Arriba, un resumen con lo alterado; el razonamiento completo queda a un toque.</p>
           <p class="ia-note">La IA es un apoyo. La app lo recuerda en cada resultado y no reemplaza el criterio del profesional de salud.</p>
         </article>
-        <article class="step" data-step="3">
-          <div class="phone sm step-img"><img src="assets/img/m-stats.webp" srcset="assets/img/m-stats-600.webp 600w, assets/img/m-stats.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Estadísticas de los últimos 7 días por prioridad, con gráfico y porcentajes"></div>
+        <article class="step" data-step="4">
+          <div class="phone sm step-img"><img src="assets/img/m-stats.webp?v=2" srcset="assets/img/m-stats-600.webp?v=2 600w, assets/img/m-stats.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="Estadísticas de los últimos 7 días por prioridad, con gráfico y porcentajes"></div>
           <h3>Estadísticas del servicio</h3>
           <p>Cuántos pacientes llegaron hoy, en 7 o en 30 días, por prioridad, motivo y tipo de paciente. El reporte se descarga en PDF para la reunión de turno.</p>
           <ul><li>Incidentes con múltiples víctimas (START)</li><li>Avisos prehospitalarios de llegada</li><li>Registro de auditoría de cada acción</li></ul>
         </article>
       </div>
       <div class="story-stage" aria-hidden="true">
-        <div class="phone"><img src="assets/img/m-hc.webp" srcset="assets/img/m-hc-600.webp 600w, assets/img/m-hc.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="" class="on" data-shot="0"><img src="assets/img/m-scores.webp" srcset="assets/img/m-scores-600.webp 600w, assets/img/m-scores.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="" class="" data-shot="1"><img src="assets/img/m-detalle.webp" srcset="assets/img/m-detalle-600.webp 600w, assets/img/m-detalle.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="" class="" data-shot="2"><img src="assets/img/m-stats.webp" srcset="assets/img/m-stats-600.webp 600w, assets/img/m-stats.webp 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="" class="" data-shot="3"></div>
-        <div class="story-dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+        <div class="phone"><img src="assets/img/m-hc.webp?v=2" srcset="assets/img/m-hc-600.webp?v=2 600w, assets/img/m-hc.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="" class="on" data-shot="0"><img src="assets/img/m-camas.webp?v=2" srcset="assets/img/m-camas-600.webp?v=2 600w, assets/img/m-camas.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="" class="" data-shot="1"><img src="assets/img/m-scores.webp?v=2" srcset="assets/img/m-scores-600.webp?v=2 600w, assets/img/m-scores.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="" class="" data-shot="2"><img src="assets/img/m-detalle.webp?v=2" srcset="assets/img/m-detalle-600.webp?v=2 600w, assets/img/m-detalle.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="" class="" data-shot="3"><img src="assets/img/m-stats.webp?v=2" srcset="assets/img/m-stats-600.webp?v=2 600w, assets/img/m-stats.webp?v=2 780w" sizes="(max-width: 480px) 74vw, 330px" width="780" height="1688" loading="lazy" alt="" class="" data-shot="4"></div>
+        <div class="story-dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
       </div>
     </div>
   </div>
@@ -589,14 +598,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
   <div class="wrap">
     <div class="sec-head center"><h2 id="h-view">Míralo de cerca.</h2><p>De día o de noche, la misma app. Elige una pantalla y un tema.</p></div>
     <div class="view-phone phone" id="viewPhone">
-      <img id="viewA" src="assets/img/m-dash.webp" width="780" height="1688" alt="Pantalla de inicio en modo oscuro">
-      <img id="viewB" class="out" src="assets/img/m-dash.webp" width="780" height="1688" alt="" aria-hidden="true">
+      <img id="viewA" src="assets/img/m-dash.webp?v=2" width="780" height="1688" alt="Pantalla de inicio en modo oscuro">
+      <img id="viewB" class="out" src="assets/img/m-dash.webp?v=2" width="780" height="1688" alt="" aria-hidden="true">
     </div>
     <div class="view-ctrl">
       <div class="seg" id="viewSeg" role="group" aria-label="Pantalla">
         <span class="seg-pill" aria-hidden="true"></span>
         <button type="button" data-v="dash" aria-pressed="true">Inicio</button>
         <button type="button" data-v="cola" aria-pressed="false">Cola</button>
+        <button type="button" data-v="camas" aria-pressed="false">Camas</button>
         <button type="button" data-v="hc" aria-pressed="false">Pacientes</button>
         <button type="button" data-v="scores" aria-pressed="false">Scores</button>
       </div>
@@ -613,9 +623,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
   <div class="wrap">
     <div class="sec-head"><h2 id="h-nums">Pensada para el turno real.</h2></div>
     <div class="nums">
-      <div class="num"><b data-n="15">15<small>min</small></b><p>tiempo máximo para atender a un paciente rojo, con aviso si se supera</p></div>
+      <div class="num"><b data-n="5">5</b><p>niveles de triage, con tiempos que define cada institución y aviso si un rojo espera de más</p></div>
       <div class="num"><b data-n="7">7</b><p>scores clínicos con los criterios de su publicación original</p></div>
-      <div class="num"><b data-n="104">104</b><p>pruebas automáticas en cada cambio, 12 de ellas usando la app en un navegador real</p></div>
+      <div class="num"><b data-n="132">132</b><p>pruebas automáticas en cada cambio, 18 de ellas usando la app en un navegador real</p></div>
       <div class="num"><b data-n="6">6</b><p>idiomas, con terminología adaptada a cada país</p></div>
     </div>
   </div>
@@ -630,7 +640,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
     </div>
     <div class="sec-grid">
       <div class="sec-card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2M16 15l2 2 4-4"/></svg></div><h3>Acceso por roles</h3><p>Médico, administrador de hospital, administrador y paciente. Las cuentas nuevas del personal quedan en revisión hasta que un administrador las aprueba.</p></div>
-      <div class="sec-card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>La clave de la IA nunca llega al navegador</h3><p>Un servidor intermedio verifica la sesión de cada consulta, revisa el rol y aplica un límite diario por usuario.</p></div>
+      <div class="sec-card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>La clave de la IA nunca llega al navegador</h3><p>Un servidor intermedio verifica la sesión de cada consulta, revisa el rol y aplica un límite diario por usuario. El nombre y el documento del paciente no se envían a la IA.</p></div>
       <div class="sec-card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Autorización según la Ley 1581</h3><p>El registro pide autorización explícita para tratar datos de salud y la política de tratamiento está siempre a un toque.</p></div>
       <div class="sec-card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Trazabilidad</h3><p>Cada triage guarda quién lo creó, quién lo atendió y quién cambió su clasificación y por qué. Ese registro solo puede crecer: nadie puede borrarlo.</p></div>
     </div>
@@ -647,12 +657,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
         <span class="chip">HTML, CSS y JavaScript</span><span class="chip">Firebase Auth</span><a class="chip" href="#datos">Cloud Firestore</a><span class="chip">Cloudflare Workers + KV</span><span class="chip">DeepSeek</span><span class="chip">jsPDF</span><span class="chip">Chart.js</span><span class="chip">GitHub Actions</span><span class="chip">Playwright</span>
       </div>
       <div class="stats">
-        <div class="stat"><b>104</b><span>pruebas automáticas en cada cambio</span></div>
+        <div class="stat"><b>132</b><span>pruebas automáticas en cada cambio</span></div>
         <div class="stat"><b>7</b><span>scores validados contra su fuente</span></div>
         <div class="stat"><b>4</b><span>roles con reglas en el servidor</span></div>
       </div>
       <div class="hero-cta" style="margin-top:28px">
-        <a class="btn btn-sec" href="https://github.com/modarox28/triage-ia">Leer el código en GitHub</a>
+        <a class="btn btn-sec" href="#caso">Ver el caso de estudio</a>
       </div>
     </div>
     <figure class="arch">
@@ -682,21 +692,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 <!-- PRÓXIMAMENTE -->
 <section class="db" id="datos" aria-labelledby="h-db">
   <div class="wrap">
-    <div class="sec-head"><h2 id="h-db">Así se guardan los datos.</h2><p>Siete colecciones en Cloud Firestore. Cada una tiene reglas propias en el servidor: qué campos acepta, de qué tamaño y quién puede leerla o escribirla.</p></div>
+    <div class="sec-head"><h2 id="h-db">Así se guardan los datos.</h2><p>Nueve colecciones en Cloud Firestore. Cada una tiene reglas propias en el servidor: qué campos acepta, de qué tamaño y quién puede leerla o escribirla.</p></div>
     <figure class="db-map">
       <div class="db-scroll">
-      <svg class="desk" viewBox="0 0 780 420" role="img" aria-labelledby="db-t db-d">
+      <svg class="desk" viewBox="0 0 780 512" role="img" aria-labelledby="db-t db-d">
         <title id="db-t">Colecciones de la base de datos de MedIA Suite</title>
-        <desc id="db-d">Los usuarios crean historias clínicas y registran triages; cada historia tiene muchos triages. Del usuario dependen también la presencia, los avisos prehospitalarios, la auditoría y los errores.</desc>
+        <desc id="db-d">Los usuarios crean historias clínicas y registran triages; cada historia tiene muchos triages. Cada cama ocupada apunta a un triage. Del usuario dependen también la presencia, los avisos prehospitalarios, la auditoría, los errores y la configuración.</desc>
         <defs><marker id="dbah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
         <path d="M235 190 C 370 190 370 72 498 72" class="ln" marker-end="url(#dbah)"/>
         <path d="M235 232 H498" class="ln" marker-end="url(#dbah)"/>
         <path d="M615 120 V182" class="ln" marker-end="url(#dbah)"/>
-        <path d="M130 270 V310 M130 310 H685 M315 310 V336 M500 310 V336 M685 310 V336 M130 310 V336" class="ln thin"/>
+        <path d="M625 280 V318" class="ln" marker-end="url(#dbah)"/>
+        <path d="M130 270 V402 M91 402 H689 M91 402 V428 M240 402 V428 M390 402 V428 M539 402 V428 M689 402 V428" class="ln thin"/>
         <text x="318" y="160" class="lbl">crea</text>
         <text x="372" y="222" class="lbl">registra</text>
         <text x="628" y="157" class="lbl st">1 : N · hcId</text>
-        <text x="408" y="301" class="lbl">registros de cada usuario</text>
+        <text x="330" y="391" class="lbl">registros de cada usuario</text>
+        <text x="640" y="304" class="lbl st">triageId</text>
         <rect x="25" y="160" width="210" height="110" rx="18" class="box key"/>
         <text x="130" y="206" class="nm">users</text>
         <text x="130" y="232" class="sub">personal y pacientes</text>
@@ -705,20 +717,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
         <text x="625" y="91" class="sub">historia clínica por cédula</text>
         <rect x="500" y="184" width="250" height="96" rx="18" class="box"/>
         <text x="610" y="226" class="nm">triages</text>
-        <circle cx="684" cy="220" r="5" class="d-r"/><circle cx="700" cy="220" r="5" class="d-a"/><circle cx="716" cy="220" r="5" class="d-v"/>
+        <circle cx="668" cy="220" r="5" class="d-r"/><circle cx="682" cy="220" r="5" class="d-o"/><circle cx="696" cy="220" r="5" class="d-a"/><circle cx="710" cy="220" r="5" class="d-v"/><circle cx="724" cy="220" r="5" class="d-b"/>
         <text x="625" y="256" class="sub">clasificación por colores</text>
-        <rect x="55" y="338" width="150" height="62" rx="14" class="box sm"/>
-        <text x="130" y="364" class="nm s">presence</text><text x="130" y="386" class="sub s">quién está en línea</text>
-        <rect x="240" y="338" width="150" height="62" rx="14" class="box sm"/>
-        <text x="315" y="364" class="nm s">prehospital</text><text x="315" y="386" class="sub s">pacientes en camino</text>
-        <rect x="425" y="338" width="150" height="62" rx="14" class="box sm"/>
-        <text x="500" y="364" class="nm s">auditLogs</text><text x="500" y="386" class="sub s">auditoría inmutable</text>
-        <rect x="610" y="338" width="150" height="62" rx="14" class="box sm"/>
-        <text x="685" y="364" class="nm s">errorLogs</text><text x="685" y="386" class="sub s">fallas de la app</text>
+        <rect x="500" y="320" width="250" height="62" rx="16" class="box"/>
+        <text x="625" y="347" class="nm s">camas</text><text x="625" y="369" class="sub s">hospitalización y UCI</text>
+        <rect x="22" y="430" width="138" height="62" rx="14" class="box sm"/>
+        <text x="91" y="456" class="nm s">presence</text><text x="91" y="478" class="sub s">quién está en línea</text>
+        <rect x="171.5" y="430" width="138" height="62" rx="14" class="box sm"/>
+        <text x="240.5" y="456" class="nm s">prehospital</text><text x="240.5" y="478" class="sub s">pacientes en camino</text>
+        <rect x="321" y="430" width="138" height="62" rx="14" class="box sm"/>
+        <text x="390" y="456" class="nm s">auditLogs</text><text x="390" y="478" class="sub s">auditoría inmutable</text>
+        <rect x="470.5" y="430" width="138" height="62" rx="14" class="box sm"/>
+        <text x="539.5" y="456" class="nm s">errorLogs</text><text x="539.5" y="478" class="sub s">fallas de la app</text>
+        <rect x="620" y="430" width="138" height="62" rx="14" class="box sm"/>
+        <text x="689" y="456" class="nm s">config</text><text x="689" y="478" class="sub s">niveles y tiempos</text>
       </svg>
-      <svg class="mob" viewBox="0 0 360 380" role="img" aria-labelledby="db-tm db-dm">
+      <svg class="mob" viewBox="0 0 360 474" role="img" aria-labelledby="db-tm db-dm">
         <title id="db-tm">Colecciones de la base de datos de MedIA Suite</title>
-        <desc id="db-dm">Los usuarios crean historias clínicas y registran triages; cada historia tiene muchos triages. Del usuario dependen también la presencia, los avisos prehospitalarios, la auditoría y los errores.</desc>
+        <desc id="db-dm">Los usuarios crean historias clínicas y registran triages; cada historia tiene muchos triages. Cada cama ocupada apunta a un triage. Del usuario dependen también la presencia, los avisos prehospitalarios, la auditoría, los errores y la configuración.</desc>
         <defs><marker id="dbahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
         <path d="M140 96 C140 130 87 130 87 166" class="ln" marker-end="url(#dbahm)"/>
         <path d="M220 96 C220 130 273 130 273 166" class="ln" marker-end="url(#dbahm)"/>
@@ -734,11 +750,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
         <text x="87" y="240" class="sub s">historia por cédula</text>
         <rect x="198" y="170" width="150" height="104" rx="18" class="box"/>
         <text x="273" y="214" class="nm s">triages</text>
-        <circle cx="257" cy="238" r="5" class="d-r"/><circle cx="273" cy="238" r="5" class="d-a"/><circle cx="289" cy="238" r="5" class="d-v"/>
+        <circle cx="245" cy="238" r="5" class="d-r"/><circle cx="259" cy="238" r="5" class="d-o"/><circle cx="273" cy="238" r="5" class="d-a"/><circle cx="287" cy="238" r="5" class="d-v"/><circle cx="301" cy="238" r="5" class="d-b"/>
         <text x="273" y="262" class="sub s">prioridad</text>
-        <rect x="12" y="300" width="336" height="66" rx="14" class="box sm dash"/>
-        <text x="180" y="328" class="nm s">+ 4 colecciones de registro</text>
-        <text x="180" y="350" class="sub s">presence · prehospital · auditLogs · errorLogs</text>
+        <path d="M273 274 V302" class="ln" marker-end="url(#dbahm)"/>
+        <rect x="198" y="304" width="150" height="66" rx="16" class="box"/>
+        <text x="273" y="333" class="nm s">camas</text><text x="273" y="355" class="sub s">hospital y UCI</text>
+        <rect x="12" y="394" width="336" height="66" rx="14" class="box sm dash"/>
+        <text x="180" y="422" class="nm s">+ 5 colecciones de apoyo</text>
+        <text x="180" y="444" class="sub s">presence · prehospital · logs · config</text>
       </svg>
       </div>
     </figure>
@@ -746,12 +765,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
         <article class="db-card"><h3>users</h3><p>Una cuenta por persona. El rol decide qué ve: paciente, médico, admin de hospital o admin.</p><span class="db-who">Lee: el propio usuario y los admins</span></article>
         <article class="db-card"><h3>historias</h3><p>Antecedentes, alergias y medicación. El paciente solo ve la suya, la que coincide con su cédula.</p><span class="db-who">Lee: personal de salud y el paciente</span></article>
         <article class="db-card"><h3>triages</h3><p>Signos vitales, prioridad, sugerencia de la IA y un registro de cambios que solo puede crecer.</p><span class="db-who">Lee: personal de salud</span></article>
+        <article class="db-card"><h3>camas</h3><p>Área, estado y qué paciente la ocupa. Solo se puede ocupar una cama libre.</p><span class="db-who">Lee: personal de salud</span></article>
     </div>
     <div class="db-minis">
         <div class="db-mini"><b>presence</b><span>Quién del equipo está conectado.</span></div>
         <div class="db-mini"><b>prehospital</b><span>Avisos de la ambulancia antes de llegar.</span></div>
         <div class="db-mini"><b>auditLogs</b><span>Acciones importantes; nadie las edita ni las borra.</span></div>
         <div class="db-mini"><b>errorLogs</b><span>Errores de la app, sin datos clínicos.</span></div>
+        <div class="db-mini"><b>config</b><span>Nombres y tiempos de los niveles.</span></div>
     </div>
     <p class="db-foot">Cualquier colección que no esté en esta lista se rechaza por defecto. El personal nuevo no ve nada hasta que un administrador lo aprueba.</p>
   </div>
@@ -764,6 +785,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
       <p>MedIA Suite es un proyecto en desarrollo. Esto todavía no está en la app.</p>
     </div>
     <div class="next-list">
+      <div class="next"><h3>Modo para recepción</h3><p>Un resumen en lenguaje sencillo para el personal administrativo, que registra y avisa sin asignar la prioridad.</p></div>
       <div class="next"><h3>Signos vitales automáticos</h3><p>Leer presión, saturación y temperatura desde monitores por Bluetooth, sin digitarlos.</p></div>
       <div class="next"><h3>Integración con la historia del hospital</h3><p>Enviar el triage al sistema de la institución con estándares HL7 y FHIR.</p></div>
       <div class="next"><h3>Validación clínica</h3><p>Probar la clasificación junto a profesionales de urgencias y medir su concordancia.</p></div>
@@ -783,10 +805,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
       <div class="case-row"><div class="case-n">02</div><div><span class="case-k">Reto</span><h3>Proteger datos de salud sin un backend propio</h3></div><div><span class="case-k">Decisión</span><p>Reglas de Firestore por rol que se cumplen en el servidor: paciente, médico, administrador de hospital y administrador.</p></div><div class="case-res"><span class="case-k">Resultado</span><p>Aunque alguien manipule el navegador, solo ve lo que su rol permite y nadie puede subirse de rol.</p></div></div>
       <div class="case-row"><div class="case-n">03</div><div><span class="case-k">Reto</span><h3>Restablecer el PIN de un paciente en el plan gratis</h3></div><div><span class="case-k">Decisión</span><p>Sin Cloud Functions, el mismo Worker firma un token con una cuenta de servicio y llama a la API de administración de Firebase.</p></div><div class="case-res"><span class="case-k">Resultado</span><p>El personal restablece el PIN en un toque y el paciente debe crear uno nuevo al entrar. Todo queda auditado.</p></div></div>
       <div class="case-row"><div class="case-n">04</div><div><span class="case-k">Reto</span><h3>Buscar “rodri” y encontrar “Rodríguez”</h3></div><div><span class="case-k">Decisión</span><p>Firestore no busca texto parcial, así que cada historia guarda claves normalizadas: sin tildes, por prefijos de nombre y documento.</p></div><div class="case-res"><span class="case-k">Resultado</span><p>Búsqueda instantánea por nombre o cédula, en cualquier orden y con o sin puntos.</p></div></div>
-      <div class="case-row"><div class="case-n">05</div><div><span class="case-k">Reto</span><h3>Que cualquiera pueda probarla y que no se rompa</h3></div><div><span class="case-k">Decisión</span><p>Un modo demo con una base de datos simulada en memoria, y pruebas automáticas que corren en GitHub en cada cambio.</p></div><div class="case-res"><span class="case-k">Resultado</span><p>Demo sin registro ni costo, 92 pruebas de los cálculos clínicos y la seguridad, y 12 que usan la app como una persona, incluida una revisión de accesibilidad.</p></div></div>
+      <div class="case-row"><div class="case-n">05</div><div><span class="case-k">Reto</span><h3>Que cualquiera pueda probarla y que no se rompa</h3></div><div><span class="case-k">Decisión</span><p>Un modo demo con una base de datos simulada en memoria, y pruebas automáticas que corren en GitHub en cada cambio.</p></div><div class="case-res"><span class="case-k">Resultado</span><p>Demo sin registro ni costo, 114 pruebas de los cálculos clínicos y la seguridad, y 18 que usan la app como una persona, incluida una revisión de accesibilidad.</p></div></div>
       <div class="case-row"><div class="case-n">06</div><div><span class="case-k">Reto</span><h3>Que no se pierda un triage si se cae internet</h3></div><div><span class="case-k">Decisión</span><p>Sin conexión, o si la IA no responde, la app calcula una clasificación provisional con reglas de signos vitales, NEWS2 y qSOFA, y guarda el triage en el dispositivo con un id propio.</p></div><div class="case-res"><span class="case-k">Resultado</span><p>El triage sigue en pie aunque falle la red y se envía solo al volver la conexión, sin duplicados.</p></div></div>
     </div>
-    <p class="case-more">¿Quieres el detalle técnico? Está en el <a href="https://github.com/modarox28/triage-ia#lo-más-interesante-técnicamente">README del repositorio</a>.</p>
+    <p class="case-more">El código es privado. ¿Quieres el detalle técnico o una demostración del código? <a href="mailto:mdq2804@gmail.com?subject=C%C3%B3digo%20de%20MedIA%20Suite">Escríbeme</a>.</p>
   </div>
 </section>
 
@@ -794,7 +816,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 <section class="about" id="sobre-mi" aria-labelledby="h-about">
   <div class="wrap about-grid">
     <div class="about-card" aria-hidden="true">
-      <img class="about-av" src="assets/img/moises-264.webp" srcset="assets/img/moises-264.webp 1x, assets/img/moises-400.webp 2x" width="132" height="132" loading="lazy" decoding="async" alt="Foto de Moisés">
+      <img class="about-av" src="assets/img/moises-264.webp?v=2" srcset="assets/img/moises-264.webp?v=2 1x, assets/img/moises-400.webp?v=2 2x" width="132" height="132" loading="lazy" decoding="async" alt="Foto de Moisés">
       <svg class="about-pulse" viewBox="0 0 100 100"><polyline points="6,62 26,62 36,30 50,68 64,30 74,62 94,62"/></svg>
       <div class="about-name">Moisés</div>
       <div class="about-role">Estudiante de Ingeniería de Sistemas</div>
@@ -847,7 +869,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
       <a href="https://media-suite-6f432.web.app/privacidad.html">Política de datos de la app</a>
       <a href="legal.html">Aviso legal</a>
       <a href="legal.html#cookies">Privacidad y cookies</a>
-      <a href="https://github.com/modarox28/triage-ia">GitHub</a>
+      <a href="https://github.com/modarox28">GitHub</a>
     </div>
   </div>
 </footer>
@@ -876,7 +898,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(
 <script src="assets/vendor/gsap.min.js?v=3.15.0" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.0" defer></script>
 <script src="assets/vendor/lenis.min.js?v=1.3.26" defer></script>
-<script src="assets/scroll.js?v=7" defer></script>
+<script src="assets/scroll.js?v=8" defer></script>
 <!-- Contador de visitas (GoatCounter, sin cookies ni datos personales) -->
 <script data-goatcounter="https://m0d4r0x.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

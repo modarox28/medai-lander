@@ -23,44 +23,52 @@
     sat:v=>v<90?"critical":v<95?"warning":"normal",
     t:v=>v>40||v<35?"critical":v>38.5||v<36?"warning":"normal",
     fr:v=>v<8||v>30?"critical":v<12||v>24?"warning":"normal"};
+  // NEWS2 (escala 1, sin oxígeno) y qSOFA para un adulto alerta: las mismas reglas de la app
+  function news2(v){
+    const p=[v.fr<=8||v.fr>=25?3:v.fr>=21?2:v.fr<=11?1:0,v.sat<=91?3:v.sat<=93?2:v.sat<=95?1:0,
+      v.pa<=90||v.pa>=220?3:v.pa<=100?2:v.pa<=110?1:0,v.fc<=40||v.fc>=131?3:v.fc>=111?2:v.fc<=50||v.fc>=91?1:0,
+      v.t<=35?3:v.t>=39.1?2:v.t>=38.1||v.t<=36?1:0];
+    return{n:p.reduce((a,b)=>a+b,0),tres:p.includes(3),qsofa:(v.fr>=22?1:0)+(v.pa<=100?1:0)};
+  }
   // Textos de la página según su idioma (index.html en español, en/index.html en inglés)
   const EN=document.documentElement.lang==="en";
   const T=EN?{
     nom:{fc:"heart rate",pa:"systolic pressure",sat:"oxygen saturation",t:"temperature",fr:"respiratory rate"},
     txt:{normal:"Normal",warning:"Alert",critical:"Critical"},
-    niv:{VERDE:["Green","Can wait","Seen within 120 min"],AMARILLO:["Yellow","Urgent","Seen within 30 min"],ROJO:["Red","Immediate care","Seen within 15 min"]},
+    niv:{VERDE:["Green","Can wait","Seen within 120 min"],AMARILLO:["Yellow","Urgent","Seen within 60 min"],NARANJA:["Orange","Very urgent","Seen within 10 min"],ROJO:["Red","Immediate care","See the patient now"]},
     crit:l=>`Critical value in ${l}.`,warn:l=>`Out of range: ${l}.`,ok:"All vital signs are within normal range.",y:" and ",
-    nomv:{dash:"Home screen",cola:"Waiting queue",hc:"Patient list",scores:"Clinical scores"},modo:t=>t==="light"?"in light mode":"in dark mode",
+    nomv:{dash:"Home screen",cola:"Waiting queue",camas:"Bed board",hc:"Patient list",scores:"Clinical scores"},modo:t=>t==="light"?"in light mode":"in dark mode",
     pausa:"Pause",play:"Play",vpausa:"Pause video",vplay:"Play video"
   }:{
     nom:{fc:"la frecuencia cardiaca",pa:"la presión sistólica",sat:"la saturación",t:"la temperatura",fr:"la frecuencia respiratoria"},
     txt:{normal:"Normal",warning:"Alerta",critical:"Crítico"},
-    niv:{VERDE:["Verde","Puede esperar","Atención en máximo 120 min"],AMARILLO:["Amarillo","Urgente","Atención en máximo 30 min"],ROJO:["Rojo","Atención inmediata","Atención en máximo 15 min"]},
+    niv:{VERDE:["Verde","Puede esperar","Atención en máximo 120 min"],AMARILLO:["Amarillo","Urgente","Atención en máximo 60 min"],NARANJA:["Naranja","Muy urgente","Atención en máximo 10 min"],ROJO:["Rojo","Atención inmediata","Atender ahora"]},
     crit:l=>`Valor crítico en ${l}.`,warn:l=>`Fuera de rango: ${l}.`,ok:"Todos los signos vitales están en rango normal.",y:" y ",
-    nomv:{dash:"Pantalla de inicio",cola:"Cola de espera",hc:"Lista de pacientes",scores:"Scores clínicos"},modo:t=>t==="light"?"en modo claro":"en modo oscuro",
+    nomv:{dash:"Pantalla de inicio",cola:"Cola de espera",camas:"Tablero de camas",hc:"Lista de pacientes",scores:"Scores clínicos"},modo:t=>t==="light"?"en modo claro":"en modo oscuro",
     pausa:"Pausar",play:"Reproducir",vpausa:"Pausar video",vplay:"Reproducir video"
   };
   const NOM=T.nom,TXT=T.txt,NIV=T.niv;
   const simOut=document.getElementById("simOut");
   function sim(){
     if(!simOut)return;
-    const est={};
+    const est={},val={};
     for(const k of Object.keys(LIM)){
       const inp=document.getElementById("v-"+k),v=parseFloat(inp.value);
       inp.style.setProperty("--p",((v-inp.min)/(inp.max-inp.min)*100)+"%");
       document.getElementById("o-"+k).textContent=k==="t"?v.toFixed(1):v;
-      est[k]=LIM[k](v);
+      est[k]=LIM[k](v);val[k]=v;
       const st=document.getElementById("s-"+k);st.dataset.s=est[k];st.textContent=TXT[est[k]];
     }
     const crit=Object.keys(est).filter(k=>est[k]==="critical"),warn=Object.keys(est).filter(k=>est[k]==="warning");
-    const nivel=crit.length?"ROJO":warn.length?"AMARILLO":"VERDE";
+    const n2=news2(val);
+    const nivel=crit.length||n2.n>=7||n2.qsofa>=2?"ROJO":n2.n>=5||n2.tres?"NARANJA":warn.length?"AMARILLO":"VERDE";
     const [lvl,what,time]=NIV[nivel];
     simOut.dataset.l=nivel;
     document.getElementById("simLvl").textContent=lvl;
     document.getElementById("simWhat").textContent=what;
     document.getElementById("simTime").textContent=time;
     const lista=a=>a.map(k=>NOM[k]).join(", ").replace(/, ([^,]*)$/,T.y+"$1");
-    document.getElementById("simWhy").textContent=crit.length?T.crit(lista(crit)):warn.length?T.warn(lista(warn)):T.ok;
+    document.getElementById("simWhy").textContent=(crit.length?T.crit(lista(crit)):warn.length?T.warn(lista(warn)):T.ok)+(n2.n?` NEWS2: ${n2.n}.`:"");
     // el trazo late al ritmo de la frecuencia cardiaca
     simOut.style.setProperty("--beat",(60/parseFloat(document.getElementById("v-fc").value)).toFixed(2)+"s");
   }
@@ -82,7 +90,7 @@
     if(!viewA)return;
     const turno=++vistaTurno;
     const dir=viewA.getAttribute("src").replace(/[^/]+$/,"");   // "assets/img/" o "../assets/img/"
-    const src=`${dir}m-${view.v}${view.t==="light"?"-light":""}.webp`;
+    const src=`${dir}m-${view.v}${view.t==="light"?"-light":""}.webp?v=2`;
     const alt=`${NOMV[view.v]} ${T.modo(view.t)}`;
     const pre=new Image();
     pre.onload=pre.onerror=()=>{

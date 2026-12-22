@@ -24,7 +24,7 @@ Cada vez que cambies `assets/scroll.js`, sube el número de `?v=` en la etiqueta
 
 ## Video del recorrido
 
-`assets/video/recorrido.webm` y `recorrido.mp4` (27 s, sin sonido) muestran la app en modo demo. Se reproduce solo cuando entra en pantalla, con botón de pausa; con "reducir movimiento" no arranca solo.
+`assets/video/recorrido.webm` y `recorrido.mp4` (28 s, sin sonido) muestran la app en modo demo. Se reproduce solo cuando entra en pantalla, con botón de pausa; con "reducir movimiento" no arranca solo.
 
 ## Contador de visitas
 
@@ -36,7 +36,7 @@ Cada vez que cambies `assets/scroll.js`, sube el número de `?v=` en la etiqueta
 - Datos estructurados (JSON-LD: `WebPage`, `WebApplication`, `Person`) en el `<head>` de `index.html` y `en/index.html`. Si cambias la descripción de la app, cámbiala también ahí.
 - `sitemap.xml` con las cuatro páginas y sus versiones en otro idioma. Súbelo en Google Search Console. `robots.txt` no sirve en un sitio de proyecto de GitHub Pages (solo se lee en la raíz del dominio).
 - `404.html`: página de error con la marca (usa rutas absolutas `/medai-lander/...` porque GitHub la muestra en cualquier ruta).
-- Las capturas tienen una versión reducida (`-600.webp`, `d-dash-1000.webp`) que el navegador elige con `srcset` en celular. Si cambias una captura, regenera también su versión reducida.
+- Las capturas tienen una versión reducida (`-600.webp`, `d-dash-1000.webp`) que el navegador elige con `srcset` en celular. Al cambiar una imagen o el video, sube su `?v=` en ambos HTML (y en `assets/scroll.js` para "Míralo de cerca"). Si cambias una captura, regenera también su versión reducida.
 
 ## Seguridad
 
