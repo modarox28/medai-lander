@@ -312,7 +312,7 @@ a.chip:hover{border-color:var(--cyan)}
 .db-map .ln.thin{stroke-width:1.2;stroke-dasharray:4 5}
 .db-map .ah{fill:var(--mute)}
 .db-map .d-r{fill:var(--red)}.db-map .d-a{fill:var(--amber)}.db-map .d-v{fill:var(--green)}.db-map .d-o{fill:var(--orange)}.db-map .d-b{fill:var(--blue)}
-.db-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.db-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:16px}.db-card{grid-column:span 2}.db-card:nth-child(n+4){grid-column:span 3}
 .db-card{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r-md);padding:24px;display:flex;flex-direction:column;gap:10px}
 .db-card h3{font-family:"JetBrains Mono",monospace;font-size:1.05rem;color:var(--cyan)}
 .db-card p{color:var(--soft);flex:1}
@@ -322,7 +322,7 @@ a.chip:hover{border-color:var(--cyan)}
 .db-mini b{font-family:"JetBrains Mono",monospace;font-size:.92rem}
 .db-mini span{color:var(--mute);font-size:.92rem}
 .db-foot{margin-top:24px;color:var(--mute);max-width:70ch}
-@media(max-width:1100px){.db-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.db-minis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.db-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.db-card,.db-card:nth-child(n+4){grid-column:auto}.db-card:last-child{grid-column:1/-1}.db-minis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.db-cards{grid-template-columns:minmax(0,1fr)}.db-minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.db-minis{grid-template-columns:minmax(0,1fr)}}
 .case-list{border-top:1px solid var(--line)}
@@ -696,7 +696,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
       <div class="db-scroll">
       <svg class="desk" viewBox="0 0 780 512" role="img" aria-labelledby="db-t db-d">
         <title id="db-t">MedIA Suite database collections</title>
-        <desc id="db-d">Users create medical records and register triages; each record has many triages. Each occupied bed points to a triage, and each triage publishes a card without clinical data for the front desk. Presence, pre-hospital alerts, audit logs, error logs and settings also belong to a user.</desc>
+        <desc id="db-d">Users create medical records and register triages; each record has many triages. Each occupied bed points to a triage, and each triage publishes a card without vital signs or notes for the front desk. Presence, pre-hospital alerts, audit logs, error logs and settings also belong to a user.</desc>
         <defs><marker id="dbah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
         <path d="M235 190 C 370 190 370 72 498 72" class="ln" marker-end="url(#dbah)"/>
         <path d="M235 232 H498" class="ln" marker-end="url(#dbah)"/>
@@ -720,7 +720,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
         <circle cx="668" cy="220" r="5" class="d-r"/><circle cx="682" cy="220" r="5" class="d-o"/><circle cx="696" cy="220" r="5" class="d-a"/><circle cx="710" cy="220" r="5" class="d-v"/><circle cx="724" cy="220" r="5" class="d-b"/>
         <text x="625" y="256" class="sub">color-coded priority</text>
         <rect x="262" y="272" width="180" height="62" rx="16" class="box"/>
-        <text x="352" y="299" class="nm s">tablero</text><text x="352" y="321" class="sub s">no clinical data</text>
+        <text x="352" y="299" class="nm s">tablero</text><text x="352" y="321" class="sub s">front-desk card</text>
         <rect x="500" y="320" width="250" height="62" rx="16" class="box"/>
         <text x="625" y="347" class="nm s">camas</text><text x="625" y="369" class="sub s">ward and ICU beds</text>
         <rect x="22" y="430" width="138" height="62" rx="14" class="box sm"/>
@@ -736,7 +736,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
       </svg>
       <svg class="mob" viewBox="0 0 360 474" role="img" aria-labelledby="db-tm db-dm">
         <title id="db-tm">MedIA Suite database collections</title>
-        <desc id="db-dm">Users create medical records and register triages; each record has many triages. Each occupied bed points to a triage, and each triage publishes a card without clinical data for the front desk. Presence, pre-hospital alerts, audit logs, error logs and settings also belong to a user.</desc>
+        <desc id="db-dm">Users create medical records and register triages; each record has many triages. Each occupied bed points to a triage, and each triage publishes a card without vital signs or notes for the front desk. Presence, pre-hospital alerts, audit logs, error logs and settings also belong to a user.</desc>
         <defs><marker id="dbahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
         <path d="M140 96 C140 130 87 130 87 166" class="ln" marker-end="url(#dbahm)"/>
         <path d="M220 96 C220 130 273 130 273 166" class="ln" marker-end="url(#dbahm)"/>
@@ -757,7 +757,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
         <path d="M273 274 V302" class="ln" marker-end="url(#dbahm)"/>
         <path d="M228 274 V289 H87 V302" class="ln" marker-end="url(#dbahm)"/>
         <rect x="12" y="304" width="150" height="66" rx="16" class="box"/>
-        <text x="87" y="333" class="nm s">tablero</text><text x="87" y="355" class="sub s">no clinical data</text>
+        <text x="87" y="333" class="nm s">tablero</text><text x="87" y="355" class="sub s">front-desk card</text>
         <rect x="198" y="304" width="150" height="66" rx="16" class="box"/>
         <text x="273" y="333" class="nm s">camas</text><text x="273" y="355" class="sub s">ward and ICU</text>
         <rect x="12" y="394" width="336" height="66" rx="14" class="box sm dash"/>
@@ -771,7 +771,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
         <article class="db-card"><h3>historias</h3><p>History, allergies and medication. Patients only see their own, matched by ID number.</p><span class="db-who">Read by: healthcare staff and the patient</span></article>
         <article class="db-card"><h3>triages</h3><p>Vital signs, priority, the AI's suggestion and a change log that can only grow.</p><span class="db-who">Read by: healthcare staff</span></article>
         <article class="db-card"><h3>camas</h3><p>Beds: area, status and which patient is in each one. Only a free bed can be taken.</p><span class="db-who">Read by: healthcare staff and front desk</span></article>
-        <article class="db-card"><h3>tablero</h3><p>Front-desk board: name, reason in plain words and where each patient stands. The rules reject any clinical data.</p><span class="db-who">Read by: front desk and healthcare staff</span></article>
+        <article class="db-card"><h3>tablero</h3><p>Front-desk board: name, reason in plain words and where each patient stands. The rules reject vital signs and notes.</p><span class="db-who">Read by: front desk and healthcare staff</span></article>
     </div>
     <div class="db-minis">
         <div class="db-mini"><b>presence</b><span>Which team members are online.</span></div>
