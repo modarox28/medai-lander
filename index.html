@@ -608,7 +608,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
         <button type="button" data-v="cola" aria-pressed="false">Cola</button>
         <button type="button" data-v="camas" aria-pressed="false">Camas</button>
         <button type="button" data-v="hc" aria-pressed="false">Pacientes</button>
-        <button type="button" data-v="scores" aria-pressed="false">Scores</button>
+        <button type="button" data-v="recepcion" aria-pressed="false">Recepción</button>
       </div>
       <div class="swatches" role="group" aria-label="Tema">
         <button type="button" class="sw" data-t="dark" aria-pressed="true"><span style="background:#0b1120"></span>Oscuro</button>
@@ -625,7 +625,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
     <div class="nums">
       <div class="num"><b data-n="5">5</b><p>niveles de triage, con tiempos que define cada institución y aviso si un rojo espera de más</p></div>
       <div class="num"><b data-n="7">7</b><p>scores clínicos con los criterios de su publicación original</p></div>
-      <div class="num"><b data-n="132">132</b><p>pruebas automáticas en cada cambio, 18 de ellas usando la app en un navegador real</p></div>
+      <div class="num"><b data-n="146">146</b><p>pruebas automáticas en cada cambio, 24 de ellas usando la app en un navegador real</p></div>
       <div class="num"><b data-n="6">6</b><p>idiomas, con terminología adaptada a cada país</p></div>
     </div>
   </div>
@@ -639,7 +639,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
       <p>Cada persona ve solo lo que su rol le permite, y las reglas viven en el servidor, no en el navegador.</p>
     </div>
     <div class="sec-grid">
-      <div class="sec-card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2M16 15l2 2 4-4"/></svg></div><h3>Acceso por roles</h3><p>Médico, administrador de hospital, administrador y paciente. Las cuentas nuevas del personal quedan en revisión hasta que un administrador las aprueba.</p></div>
+      <div class="sec-card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2M16 15l2 2 4-4"/></svg></div><h3>Acceso por roles</h3><p>Médico, recepción, administrador de hospital, administrador y paciente. Recepción ve llegadas y camas en palabras sencillas, sin signos vitales ni notas. Las cuentas nuevas del personal quedan en revisión hasta que un administrador las aprueba.</p></div>
       <div class="sec-card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>La clave de la IA nunca llega al navegador</h3><p>Un servidor intermedio verifica la sesión de cada consulta, revisa el rol y aplica un límite diario por usuario. El nombre y el documento del paciente no se envían a la IA.</p></div>
       <div class="sec-card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Autorización según la Ley 1581</h3><p>El registro pide autorización explícita para tratar datos de salud y la política de tratamiento está siempre a un toque.</p></div>
       <div class="sec-card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Trazabilidad</h3><p>Cada triage guarda quién lo creó, quién lo atendió y quién cambió su clasificación y por qué. Ese registro solo puede crecer: nadie puede borrarlo.</p></div>
@@ -657,9 +657,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
         <span class="chip">HTML, CSS y JavaScript</span><span class="chip">Firebase Auth</span><a class="chip" href="#datos">Cloud Firestore</a><span class="chip">Cloudflare Workers + KV</span><span class="chip">DeepSeek</span><span class="chip">jsPDF</span><span class="chip">Chart.js</span><span class="chip">GitHub Actions</span><span class="chip">Playwright</span>
       </div>
       <div class="stats">
-        <div class="stat"><b>132</b><span>pruebas automáticas en cada cambio</span></div>
+        <div class="stat"><b>146</b><span>pruebas automáticas en cada cambio</span></div>
         <div class="stat"><b>7</b><span>scores validados contra su fuente</span></div>
-        <div class="stat"><b>4</b><span>roles con reglas en el servidor</span></div>
+        <div class="stat"><b>5</b><span>roles con reglas en el servidor</span></div>
       </div>
       <div class="hero-cta" style="margin-top:28px">
         <a class="btn btn-sec" href="#caso">Ver el caso de estudio</a>
@@ -692,17 +692,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 <!-- PRÓXIMAMENTE -->
 <section class="db" id="datos" aria-labelledby="h-db">
   <div class="wrap">
-    <div class="sec-head"><h2 id="h-db">Así se guardan los datos.</h2><p>Nueve colecciones en Cloud Firestore. Cada una tiene reglas propias en el servidor: qué campos acepta, de qué tamaño y quién puede leerla o escribirla.</p></div>
+    <div class="sec-head"><h2 id="h-db">Así se guardan los datos.</h2><p>Diez colecciones en Cloud Firestore. Cada una tiene reglas propias en el servidor: qué campos acepta, de qué tamaño y quién puede leerla o escribirla.</p></div>
     <figure class="db-map">
       <div class="db-scroll">
       <svg class="desk" viewBox="0 0 780 512" role="img" aria-labelledby="db-t db-d">
         <title id="db-t">Colecciones de la base de datos de MedIA Suite</title>
-        <desc id="db-d">Los usuarios crean historias clínicas y registran triages; cada historia tiene muchos triages. Cada cama ocupada apunta a un triage. Del usuario dependen también la presencia, los avisos prehospitalarios, la auditoría, los errores y la configuración.</desc>
+        <desc id="db-d">Los usuarios crean historias clínicas y registran triages; cada historia tiene muchos triages. Cada cama ocupada apunta a un triage y cada triage publica una ficha sin datos clínicos para recepción. Del usuario dependen también la presencia, los avisos prehospitalarios, la auditoría, los errores y la configuración.</desc>
         <defs><marker id="dbah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
         <path d="M235 190 C 370 190 370 72 498 72" class="ln" marker-end="url(#dbah)"/>
         <path d="M235 232 H498" class="ln" marker-end="url(#dbah)"/>
         <path d="M615 120 V182" class="ln" marker-end="url(#dbah)"/>
         <path d="M625 280 V318" class="ln" marker-end="url(#dbah)"/>
+        <path d="M500 262 C 470 262 474 303 446 303" class="ln" marker-end="url(#dbah)"/>
         <path d="M130 270 V402 M91 402 H689 M91 402 V428 M240 402 V428 M390 402 V428 M539 402 V428 M689 402 V428" class="ln thin"/>
         <text x="318" y="160" class="lbl">crea</text>
         <text x="372" y="222" class="lbl">registra</text>
@@ -719,6 +720,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
         <text x="610" y="226" class="nm">triages</text>
         <circle cx="668" cy="220" r="5" class="d-r"/><circle cx="682" cy="220" r="5" class="d-o"/><circle cx="696" cy="220" r="5" class="d-a"/><circle cx="710" cy="220" r="5" class="d-v"/><circle cx="724" cy="220" r="5" class="d-b"/>
         <text x="625" y="256" class="sub">clasificación por colores</text>
+        <rect x="262" y="272" width="180" height="62" rx="16" class="box"/>
+        <text x="352" y="299" class="nm s">tablero</text><text x="352" y="321" class="sub s">ficha sin datos clínicos</text>
         <rect x="500" y="320" width="250" height="62" rx="16" class="box"/>
         <text x="625" y="347" class="nm s">camas</text><text x="625" y="369" class="sub s">hospitalización y UCI</text>
         <rect x="22" y="430" width="138" height="62" rx="14" class="box sm"/>
@@ -734,7 +737,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
       </svg>
       <svg class="mob" viewBox="0 0 360 474" role="img" aria-labelledby="db-tm db-dm">
         <title id="db-tm">Colecciones de la base de datos de MedIA Suite</title>
-        <desc id="db-dm">Los usuarios crean historias clínicas y registran triages; cada historia tiene muchos triages. Cada cama ocupada apunta a un triage. Del usuario dependen también la presencia, los avisos prehospitalarios, la auditoría, los errores y la configuración.</desc>
+        <desc id="db-dm">Los usuarios crean historias clínicas y registran triages; cada historia tiene muchos triages. Cada cama ocupada apunta a un triage y cada triage publica una ficha sin datos clínicos para recepción. Del usuario dependen también la presencia, los avisos prehospitalarios, la auditoría, los errores y la configuración.</desc>
         <defs><marker id="dbahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
         <path d="M140 96 C140 130 87 130 87 166" class="ln" marker-end="url(#dbahm)"/>
         <path d="M220 96 C220 130 273 130 273 166" class="ln" marker-end="url(#dbahm)"/>
@@ -753,6 +756,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
         <circle cx="245" cy="238" r="5" class="d-r"/><circle cx="259" cy="238" r="5" class="d-o"/><circle cx="273" cy="238" r="5" class="d-a"/><circle cx="287" cy="238" r="5" class="d-v"/><circle cx="301" cy="238" r="5" class="d-b"/>
         <text x="273" y="262" class="sub s">prioridad</text>
         <path d="M273 274 V302" class="ln" marker-end="url(#dbahm)"/>
+        <path d="M228 274 V289 H87 V302" class="ln" marker-end="url(#dbahm)"/>
+        <rect x="12" y="304" width="150" height="66" rx="16" class="box"/>
+        <text x="87" y="333" class="nm s">tablero</text><text x="87" y="355" class="sub s">ficha sin datos clínicos</text>
         <rect x="198" y="304" width="150" height="66" rx="16" class="box"/>
         <text x="273" y="333" class="nm s">camas</text><text x="273" y="355" class="sub s">hospital y UCI</text>
         <rect x="12" y="394" width="336" height="66" rx="14" class="box sm dash"/>
@@ -762,10 +768,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
       </div>
     </figure>
     <div class="db-cards">
-        <article class="db-card"><h3>users</h3><p>Una cuenta por persona. El rol decide qué ve: paciente, médico, admin de hospital o admin.</p><span class="db-who">Lee: el propio usuario y los admins</span></article>
+        <article class="db-card"><h3>users</h3><p>Una cuenta por persona. El rol decide qué ve: paciente, recepción, médico, admin de hospital o admin.</p><span class="db-who">Lee: el propio usuario y los admins</span></article>
         <article class="db-card"><h3>historias</h3><p>Antecedentes, alergias y medicación. El paciente solo ve la suya, la que coincide con su cédula.</p><span class="db-who">Lee: personal de salud y el paciente</span></article>
         <article class="db-card"><h3>triages</h3><p>Signos vitales, prioridad, sugerencia de la IA y un registro de cambios que solo puede crecer.</p><span class="db-who">Lee: personal de salud</span></article>
-        <article class="db-card"><h3>camas</h3><p>Área, estado y qué paciente la ocupa. Solo se puede ocupar una cama libre.</p><span class="db-who">Lee: personal de salud</span></article>
+        <article class="db-card"><h3>camas</h3><p>Área, estado y qué paciente la ocupa. Solo se puede ocupar una cama libre.</p><span class="db-who">Lee: personal de salud y recepción</span></article>
+        <article class="db-card"><h3>tablero</h3><p>Nombre, motivo en palabras sencillas y en qué va cada paciente. Las reglas rechazan cualquier dato clínico.</p><span class="db-who">Lee: recepción y personal de salud</span></article>
     </div>
     <div class="db-minis">
         <div class="db-mini"><b>presence</b><span>Quién del equipo está conectado.</span></div>
@@ -785,7 +792,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
       <p>MedIA Suite es un proyecto en desarrollo. Esto todavía no está en la app.</p>
     </div>
     <div class="next-list">
-      <div class="next"><h3>Modo para recepción</h3><p>Un resumen en lenguaje sencillo para el personal administrativo, que registra y avisa sin asignar la prioridad.</p></div>
+      <div class="next"><h3>Menos toques por tarea</h3><p>Simplificar las pantallas de triage y cola con lo que diga el personal de urgencias al probarlas.</p></div>
       <div class="next"><h3>Signos vitales automáticos</h3><p>Leer presión, saturación y temperatura desde monitores por Bluetooth, sin digitarlos.</p></div>
       <div class="next"><h3>Integración con la historia del hospital</h3><p>Enviar el triage al sistema de la institución con estándares HL7 y FHIR.</p></div>
       <div class="next"><h3>Validación clínica</h3><p>Probar la clasificación junto a profesionales de urgencias y medir su concordancia.</p></div>
@@ -846,7 +853,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 <section class="cta" aria-labelledby="h-cta">
   <div class="wrap">
     <h2 id="h-cta">¿Trabajas en urgencias? Pruébala.</h2>
-    <p>Entra a la demo como administrador con pacientes de prueba. Una guía corta te muestra lo principal en menos de un minuto.</p>
+    <p>Elige si quieres verla como médico, recepción, administrador o paciente, con datos de prueba. Una guía corta te muestra lo principal en menos de un minuto.</p>
     <div class="hero-cta">
       <a class="btn btn-pri" href="https://media-suite-6f432.web.app/?demo=1">Probar la demo</a>
       <a class="btn btn-sec" href="mailto:mdq2804@gmail.com?subject=MedIA%20Suite">Escribirme</a>
@@ -898,7 +905,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(
 <script src="assets/vendor/gsap.min.js?v=3.15.0" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.0" defer></script>
 <script src="assets/vendor/lenis.min.js?v=1.3.26" defer></script>
-<script src="assets/scroll.js?v=8" defer></script>
+<script src="assets/scroll.js?v=9" defer></script>
 <!-- Contador de visitas (GoatCounter, sin cookies ni datos personales) -->
 <script data-goatcounter="https://m0d4r0x.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

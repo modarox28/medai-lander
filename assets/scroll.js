@@ -37,14 +37,14 @@
     txt:{normal:"Normal",warning:"Alert",critical:"Critical"},
     niv:{VERDE:["Green","Can wait","Seen within 120 min"],AMARILLO:["Yellow","Urgent","Seen within 60 min"],NARANJA:["Orange","Very urgent","Seen within 10 min"],ROJO:["Red","Immediate care","See the patient now"]},
     crit:l=>`Critical value in ${l}.`,warn:l=>`Out of range: ${l}.`,ok:"All vital signs are within normal range.",y:" and ",
-    nomv:{dash:"Home screen",cola:"Waiting queue",camas:"Bed board",hc:"Patient list",scores:"Clinical scores"},modo:t=>t==="light"?"in light mode":"in dark mode",
+    nomv:{dash:"Home screen",cola:"Waiting queue",camas:"Bed board",hc:"Patient list",recepcion:"Front desk"},modo:t=>t==="light"?"in light mode":"in dark mode",
     pausa:"Pause",play:"Play",vpausa:"Pause video",vplay:"Play video"
   }:{
     nom:{fc:"la frecuencia cardiaca",pa:"la presión sistólica",sat:"la saturación",t:"la temperatura",fr:"la frecuencia respiratoria"},
     txt:{normal:"Normal",warning:"Alerta",critical:"Crítico"},
     niv:{VERDE:["Verde","Puede esperar","Atención en máximo 120 min"],AMARILLO:["Amarillo","Urgente","Atención en máximo 60 min"],NARANJA:["Naranja","Muy urgente","Atención en máximo 10 min"],ROJO:["Rojo","Atención inmediata","Atender ahora"]},
     crit:l=>`Valor crítico en ${l}.`,warn:l=>`Fuera de rango: ${l}.`,ok:"Todos los signos vitales están en rango normal.",y:" y ",
-    nomv:{dash:"Pantalla de inicio",cola:"Cola de espera",camas:"Tablero de camas",hc:"Lista de pacientes",scores:"Scores clínicos"},modo:t=>t==="light"?"en modo claro":"en modo oscuro",
+    nomv:{dash:"Pantalla de inicio",cola:"Cola de espera",camas:"Tablero de camas",hc:"Lista de pacientes",recepcion:"Recepción"},modo:t=>t==="light"?"en modo claro":"en modo oscuro",
     pausa:"Pausar",play:"Reproducir",vpausa:"Pausar video",vplay:"Reproducir video"
   };
   const NOM=T.nom,TXT=T.txt,NIV=T.niv;
